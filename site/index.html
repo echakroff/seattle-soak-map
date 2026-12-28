@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Seattle soak map</title>
+<meta name="claude:search" content="An interactive map and list of saunas, bathhouses, pools, beaches, hot tub boats, float tanks, gyms with saunas and hotel pool day passes within about an hour of downtown Seattle. Checkboxes with live counts filter by type, features, drive time, price, hours and area, and a More ideas panel links private rentals and upcoming openings. Bold blue shoreline map with coloured pins. Also a spa finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Seattle soak map</h1><input id="q" type="search" placeholder="Search name or place" aria-label="Search name or place"></header>
+<div id="filters" role="group" aria-label="Filters">
+<button id="fopen" aria-expanded="false" aria-controls="panel">Filters</button>
+<label class="qk"><input type="checkbox" id="qk-open" data-g="when" data-v="open">Open now</label>
+<label class="qk"><input type="checkbox" id="qk-fav" data-g="mine" data-v="fav">Saved</label>
+<button id="mopen" aria-expanded="false" aria-controls="more">More ideas</button>
+<span id="chips"></span>
+</div>
+<div id="map" aria-label="Map of places"><button id="zoomto">Whole region</button></div>
+<section id="more" aria-label="More ideas" hidden><button class="btn" id="mdone">Back to map</button>
+<h2>More ways to soak</h2><p>These have no fixed pin on the map.</p>
+<h3>Private rentals</h3><p>Hosts on Swimply share the exact address after you book.</p>
+<a class="go2" href="https://swimply.com/explore/us-wa-seattle/hot-tub" target="_blank" rel="noopener"><b>Swimply hot tubs in Seattle</b>Backyard tubs by the hour, from about $30</a>
+<a class="go2" href="https://swimply.com/pooldetails/80144" target="_blank" rel="noopener"><b>Sentō on Swimply</b>Cedar Japanese-style tub, sauna and cold plunge. A shared space, so ask about private times</a>
+<a class="go2" href="https://swimply.com/pooldetails/100471" target="_blank" rel="noopener"><b>The Garden Sanctuary on Swimply</b>Hot tub, Finnish-style sauna and cold plunge</a>
+<a class="go2" href="https://swimply.com/explore/us-wa-seattle/indoor-pool" target="_blank" rel="noopener"><b>Swimply indoor pools</b>Private heated pools for winter</a>
+<h3>Delivered to you</h3>
+<a class="go2" href="https://pnwmobilespa.com/" target="_blank" rel="noopener"><b>PNW Mobile Spa</b>Hot tubs, saunas and cold plunges set up at your place</a>
+<h3>Opening in 2027</h3>
+<a class="go2" href="https://www.thesprings.us/fremont" target="_blank" rel="noopener"><b>The Springs Outpost, Fremont</b>Outdoor wood saunas and cold plunge, early 2027</a>
+<a class="go2" href="https://www.emberseattle.com/" target="_blank" rel="noopener"><b>Ember, Seattle</b>Modern bathhouse with sauna and cold plunge, fall 2027</a>
+<h3>Listed elsewhere, location not confirmed</h3><p>A sauna guide also lists Vis Sauna (Kenmore), Steam Gardens (Capitol Hill), Trailhead Saunas (Snoqualmie), Symmetry Sauna Studio (Woodinville), The Rain Society (Vashon) and Bywater at Old Stove Brewing (Ballard).</p>
+<a class="go2" href="https://etsauna.com/guides/seattle" target="_blank" rel="noopener"><b>ETSauna Seattle guide</b>Compare prices and live session times</a>
+</section>
+<section id="panel" aria-label="Filters" hidden><div id="groups"></div><div id="pf"><button class="btn" id="pclear">Clear all</button><button class="btn go" id="pdone">Show places</button></div></section>
+<main><div id="card" hidden></div><div id="list">
+<div id="bar"><span id="count" aria-live="polite"></span><button id="reset" hidden>Clear filters</button><select id="sort" aria-label="Sort"><option value="name">Sort: A to Z</option><option value="price">Sort: price</option></select></div>
+<ul id="ul"></ul><div id="empty" hidden>Nothing matches. Clear a filter to see more places.</div>
+<div id="foot">Checked December 27 and 28, 2026. Drive times are rough estimates from downtown Seattle in light traffic, with an allowance for any ferry. Hotel day-pass prices are starting prices before fees and tax, and dates sell out. Prices are for one adult and can change, especially at New Year. Holiday hours differ, so confirm before you go. Hours marked “Google listing” come from Google Maps and could not be confirmed with the venue. Mobile sauna pins are approximate. Pin positions: US National Address Database, <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, plus one from Google Maps. Shoreline and roads: Natural Earth, US Census and Zillow neighborhood boundaries; coastline outside the Seattle area is simplified.</div></div></main>
+<script src="geo.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body></html>
